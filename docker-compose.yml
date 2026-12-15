@@ -1,0 +1,28 @@
+
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: graphshop-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: graphshop
+
+  neo4j:
+    image: neo4j:5
+    container_name: graphshop-neo4j
+    restart: unless-stopped
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/GraphShopDev2026
+    volumes:
+      - neo4j_data:/data
+
+volumes:
+  mongodb_data:
+  neo4j_data:

@@ -3,7 +3,7 @@ from pymongo import MongoClient
 
 class MongoDB:
     def __init__(self):
-        self.client = MongoClient("mongodb://127.0.0.1:27017")
+        self.client = MongoClient("mongodb://127.0.0.1:27018")
         self.db = self.client["graphshop"]
 
     def test_connection(self):
