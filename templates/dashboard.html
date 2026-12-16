@@ -1,0 +1,121 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+{% block title %}Dashboard — GraphShop{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard — Vue d'ensemble</h2>
+
+<!-- Cartes KPI -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <h6 class="text-muted text-uppercase">Clients </h6>
+            <h2 class="fw-bold text-primary">{{ stats.total_customers }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <h6 class="text-muted text-uppercase">Produits</h6>
+            <h2 class="fw-bold text-success">{{ stats.total_products }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <h6 class="text-muted text-uppercase">Commandes</h6>
+            <h2 class="fw-bold text-warning">{{ stats.total_orders }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <h6 class="text-muted text-uppercase">Avis Clients</h6>
+            <h2 class="fw-bold text-info">{{ stats.total_reviews }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Graphique Chart.js -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Top Produits les plus achetés</div>
+            <div class="card-body">
+                <canvas id="topProductsChart" height="140"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau Top Produits & État des bases -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-bold">Classement des ventes</div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Produit</th>
+                            <th>Catégorie</th>
+                            <th class="text-end">Ventes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in top_products %}
+                        <tr>
+                            <td><code>{{ p.product_id }}</code></td>
+                            <td><span class="badge bg-light text-dark border">{{ p.category }}</span></td>
+                            <td class="text-end fw-bold">{{ p.sales_count }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">État des connexions NoSQL</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    MongoDB (Base documentaire)
+                    {% if stats.mongo_connected %}
+                        <span class="badge bg-success">En ligne</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Mode Mock (En attente)</span>
+                    {% endif %}
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Neo4j (Base graphe)
+                    {% if stats.neo4j_connected %}
+                        <span class="badge bg-success">En ligne</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Mode Mock (En attente)</span>
+                    {% endif %}
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const labels = JSON.parse('{{ chart_labels_json|escapejs }}');
+    const values = JSON.parse('{{ chart_values_json|escapejs }}');
+
+    new Chart(document.getElementById('topProductsChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Nombre de commandes',
+                data: values,
+                backgroundColor: 'rgba(13, 110, 253, 0.75)',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+{% endblock %}
