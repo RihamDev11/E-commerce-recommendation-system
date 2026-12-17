@@ -1,4 +1,3 @@
-
 # GraphShop - Neo4j Graph Model
 
 ## 1. Introduction
@@ -11,14 +10,14 @@ The objective is to analyze customer purchasing behavior and support product rec
 
 The graph contains the following node types:
 
-| Node | Properties |
-|---|---|
+| Node     | Properties |
+|----------|----------------|
 | Customer | customer_unique_id, city, state |
-| Product | product_id, category, attributes_json |
-| Order | order_id, status, order_date |
+| Product  | product_id, category, attributes_json |
+| Order    | order_id, status, order_date |
 | Category | category_name |
-| Seller | seller_id |
-| Review | review_id, score, review_date |
+| Seller   | seller_id |
+| Review   | review_id, score, review_date |
 
 ## 3. Relationships
 

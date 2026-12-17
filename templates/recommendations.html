@@ -1,17 +1,16 @@
-<!-- templates/recommendations.html -->
 {% extends "base.html" %}
-{% block title %}Recommendations — GraphShop{% endblock %}
+{% block title %}Recommendations{% endblock %}
 
 {% block content %}
-<h2 class="mb-4">Moteur de Recommandation & Comparaison</h2>
+<h2 class="mb-4">Recommendation Engine & Comparison</h2>
 
-<!-- Formulaire de sélection et déclenchement -->
+<!-- Form of selected customer -->
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body">
         <form method="post" class="row g-3 align-items-end">
             {% csrf_token %}
             <div class="col-md-4">
-                <label class="form-label fw-bold">Client cible </label>
+                <label class="form-label fw-bold">Target Customer</label>
                 <select name="customer_id" class="form-select">
                     {% for c in customers %}
                         <option value="{{ c.customer_unique_id }}" {% if c.customer_unique_id == selected_customer.customer_unique_id %}selected{% endif %}>
@@ -22,75 +21,75 @@
             </div>
             <div class="col-md-8 d-flex flex-wrap gap-2">
                 <button type="submit" name="strategy" value="user_based" class="btn btn-primary">
-                    Lancer User-Based
+                    Launch User-Based
                 </button>
                 <button type="submit" name="strategy" value="item_based" class="btn btn-success">
-                    Lancer Item-Based
+                    Launch Item-Based
                 </button>
                 <button type="submit" name="strategy" value="both" class="btn btn-dark">
-                    Comparer les deux stratégies
+                    Compare Both Strategies
                 </button>
             </div>
         </form>
 
         <hr>
         <div>
-            <strong>Historique d'achats actuel de {{ selected_customer.customer_unique_id }} :</strong>
+            <strong>Current Purchase History of {{ selected_customer.customer_unique_id }} :</strong>
             {% for pid in selected_customer.purchased_products %}
                 <span class="badge bg-secondary ms-1">{{ pid }}</span>
             {% endfor %}
-            <small class="text-muted ms-2">(Ces produits sont automatiquement exclus des recommandations)</small>
+            <small class="text-muted ms-2"><br>(These products are automatically excluded from recommendations)</small>
         </div>
     </div>
 </div>
 
-<!-- Résultats comparatifs -->
+<!-- Comparative Results -->
 <div class="row g-4">
-    <!-- Colonne User-Based -->
+    <!-- Column User-Based -->
     <div class="col-md-6">
         <div class="card border-primary shadow-sm h-100">
             <div class="card-header bg-primary text-white fw-bold">
-                Stratégie 1 : User-Based Collaborative Filtering (Jaccard)
+                Strategy 1 : User-Based Collaborative Filtering (Jaccard)
             </div>
             <div class="card-body">
                 {% for rec in user_recs %}
                 <div class="border rounded p-3 mb-3 bg-white">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h5 class="mb-0">Produit <code>{{ rec.product_id }}</code></h5>
+                        <h5 class="mb-0">Product <code>{{ rec.product_id }}</code></h5>
                         <span class="badge bg-primary">Score : {{ rec.score }}</span>
                     </div>
                     <div class="progress mb-2" style="height: 8px;">
                         <div class="progress-bar" style="width: {% widthratio rec.score 1 100 %}%;"></div>
                     </div>
-                    <p class="text-muted small mb-0"><strong>Explication :</strong> {{ rec.reason }}</p>
+                    <p class="text-muted small mb-0"><strong>Explanation :</strong> {{ rec.reason }}</p>
                 </div>
                 {% empty %}
-                <p class="text-muted">Cliquez sur « Lancer User-Based » ou « Comparer » pour afficher les résultats.</p>
+                <p class="text-muted">Click on « Launch User-Based » or « Compare » to display the results.</p>
                 {% endfor %}
             </div>
         </div>
     </div>
 
-    <!-- Colonne Item-Based -->
+    <!-- Column Item-Based -->
     <div class="col-md-6">
         <div class="card border-success shadow-sm h-100">
             <div class="card-header bg-success text-white fw-bold">
-                Stratégie 2 : Item-Based Collaborative Filtering (Co-achats)
+                Strategy 2 : Item-Based Collaborative Filtering (Co-purchase)
             </div>
             <div class="card-body">
                 {% for rec in item_recs %}
                 <div class="border rounded p-3 mb-3 bg-white">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h5 class="mb-0">Produit <code>{{ rec.product_id }}</code></h5>
+                        <h5 class="mb-0">Product <code>{{ rec.product_id }}</code></h5>
                         <span class="badge bg-success">Score : {{ rec.score }}</span>
                     </div>
                     <div class="progress mb-2" style="height: 8px;">
                         <div class="progress-bar bg-success" style="width: {% widthratio rec.score 1 100 %}%;"></div>
                     </div>
-                    <p class="text-muted small mb-0"><strong>Explication :</strong> {{ rec.reason }}</p>
+                    <p class="text-muted small mb-0"><strong>Explanation :</strong> {{ rec.reason }}</p>
                 </div>
                 {% empty %}
-                <p class="text-muted">Cliquez sur « Lancer Item-Based » ou « Comparer » pour afficher les résultats.</p>
+                <p class="text-muted">Click on « Launch Item-Based » or « Compare » to display the results.</p>
                 {% endfor %}
             </div>
         </div>

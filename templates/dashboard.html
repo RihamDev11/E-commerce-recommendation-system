@@ -1,121 +1,140 @@
-<!-- templates/dashboard.html -->
-{% extends "base.html" %}
-{% block title %}Dashboard — GraphShop{% endblock %}
-
+{% extends "base.html" %} {% block title %}Dashboard{% endblock %}
 {% block content %}
-<h2 class="mb-4">Dashboard — Vue d'ensemble</h2>
+<h2 class="mb-4">Dashboard — Overview</h2>
 
 <!-- Cartes KPI -->
 <div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-center p-3">
-            <h6 class="text-muted text-uppercase">Clients </h6>
-            <h2 class="fw-bold text-primary">{{ stats.total_customers }}</h2>
-        </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <h6 class="text-muted text-uppercase">CUSTOMERS</h6>
+      <h2 class="fw-bold text-primary">{{ stats.total_customers }}</h2>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-center p-3">
-            <h6 class="text-muted text-uppercase">Produits</h6>
-            <h2 class="fw-bold text-success">{{ stats.total_products }}</h2>
-        </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <h6 class="text-muted text-uppercase">PRODUCTS</h6>
+      <h2 class="fw-bold text-success">{{ stats.total_products }}</h2>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-center p-3">
-            <h6 class="text-muted text-uppercase">Commandes</h6>
-            <h2 class="fw-bold text-warning">{{ stats.total_orders }}</h2>
-        </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <h6 class="text-muted text-uppercase">ORDERS</h6>
+      <h2 class="fw-bold text-warning">{{ stats.total_orders }}</h2>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-center p-3">
-            <h6 class="text-muted text-uppercase">Avis Clients</h6>
-            <h2 class="fw-bold text-info">{{ stats.total_reviews }}</h2>
-        </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <h6 class="text-muted text-uppercase">CLIENT REVIEWS</h6>
+      <h2 class="fw-bold text-info">{{ stats.total_reviews }}</h2>
     </div>
+  </div>
 </div>
 
 <div class="row g-4">
-    <!-- Graphique Chart.js -->
-    <div class="col-lg-7">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white fw-bold">Top Produits les plus achetés</div>
-            <div class="card-body">
-                <canvas id="topProductsChart" height="140"></canvas>
-            </div>
-        </div>
+  <!-- Graph Chart.js -->
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-bold">
+        Top Most Purchased Products
+      </div>
+      <div class="card-body">
+        <canvas id="topProductsChart" height="140"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Top Products & Data Status -->
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white fw-bold">Sales Ranking</div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th class="text-end">Sales</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in top_products %}
+            <tr>
+              <td><code>{{ p.product_id }}</code></td>
+              <td>
+                <span class="badge bg-light text-dark border"
+                  >{{ p.category }}</span
+                >
+              </td>
+              <td class="text-end fw-bold">{{ p.sales_count }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- Tableau Top Produits & État des bases -->
-    <div class="col-lg-5">
-        <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-white fw-bold">Classement des ventes</div>
-            <div class="card-body p-0">
-                <table class="table table-hover mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Produit</th>
-                            <th>Catégorie</th>
-                            <th class="text-end">Ventes</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for p in top_products %}
-                        <tr>
-                            <td><code>{{ p.product_id }}</code></td>
-                            <td><span class="badge bg-light text-dark border">{{ p.category }}</span></td>
-                            <td class="text-end fw-bold">{{ p.sales_count }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white fw-bold">État des connexions NoSQL</div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    MongoDB (Base documentaire)
-                    {% if stats.mongo_connected %}
-                        <span class="badge bg-success">En ligne</span>
-                    {% else %}
-                        <span class="badge bg-warning text-dark">Mode Mock (En attente)</span>
-                    {% endif %}
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    Neo4j (Base graphe)
-                    {% if stats.neo4j_connected %}
-                        <span class="badge bg-success">En ligne</span>
-                    {% else %}
-                        <span class="badge bg-warning text-dark">Mode Mock (En attente)</span>
-                    {% endif %}
-                </li>
-            </ul>
-        </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-bold">Data Source</div>
+      <ul class="list-group list-group-flush">
+        <li
+          class="list-group-item d-flex justify-content-between align-items-center"
+        >
+          Processed Data Set (JSON)
+          <span class="badge bg-success">Loaded (Local)</span>
+        </li>
+        <li
+          class="list-group-item d-flex justify-content-between align-items-center"
+        >
+          MongoDB & Neo4j
+          <span class="badge bg-info text-dark">Dataset JSON</span>
+        </li>
+      </ul>
     </div>
+  </div>
 </div>
-{% endblock %}
-
-{% block scripts %}
+{% endblock %} {% block scripts %}
 <script>
-    const labels = JSON.parse('{{ chart_labels_json|escapejs }}');
-    const values = JSON.parse('{{ chart_values_json|escapejs }}');
+      {% comment %} const labels = JSON.parse('{{ chart_labels_json|escapejs }}');
+      const values = JSON.parse('{{ chart_values_json|escapejs }}'); {% endcomment %}
+      const fullIds = {{ chart_labels_json|safe }};
+  const salesValues = {{ chart_values_json|safe }};
 
-    new Chart(document.getElementById('topProductsChart'), {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Nombre de commandes',
-                data: values,
-                backgroundColor: 'rgba(13, 110, 253, 0.75)',
-                borderRadius: 5
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true } }
+      new Chart(document.getElementById('topProductsChart').getContext('2d'), {
+          type: 'bar',
+    data: {
+      labels: fullIds,
+      datasets: [{
+        label: 'Achats',
+        data: salesValues,
+        backgroundColor: '#3b82f6',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items) => `Produit : ${fullIds[items[0].dataIndex]}`,
+            label: (item) => `Achats : ${item.formattedValue}`
+          }
         }
-    });
+      },
+      scales: {
+        x: {
+          ticks: {
+            display: false // hides the long IDs below the bars
+          },
+          grid: {
+            display: false
+          }
+        },
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+      });
 </script>
 {% endblock %}

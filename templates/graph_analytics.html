@@ -1,96 +1,95 @@
-<!-- templates/graph_analytics.html -->
 {% extends "base.html" %}
-{% block title %}Graph & Analytics — GraphShop{% endblock %}
+{% block title %}Graph & Analytics{% endblock %}
 
 {% block content %}
 <h2 class="mb-4">Graph & Analytics (Neo4j, PageRank & Louvain)</h2>
 
-<!-- Zone de visualisation interactive Pyvis -->
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
-        <span class="fw-bold">Visualisation interactive du réseau (Pyvis)</span>
-        <span class="badge bg-secondary">Nœuds : Customer, Order, Product, Category, Seller</span>
-    </div>
-    <div class="card-body text-center bg-light">
-        {% if pyvis_html %}
-            {{ pyvis_html|safe }}
-        {% else %}
-            <div class="py-5 border border-2 border-dashed rounded bg-white">
-                <h5 class="text-muted">Espace réservé au graphe interactif Pyvis</h5>
-                <p class="small text-muted mb-0">
-                    Dès que Neo4j sera synchronisé, le réseau généré par <code>pyvis</code> s'affichera ici.
-                </p>
-            </div>
-        {% endif %}
-    </div>
+<!-- Zone of visualisation interactive Pyvis -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Interactive Network Visualization (PyVis)</span>
+    <span class="badge bg-dark">Nodes : Product (co-purchases)</span>
+  </div>
+  <div class="card-body p-2">
+    {% if pyvis_url %}
+      <iframe
+        src="{{ pyvis_url }}"
+        style="width: 100%; height: 430px; border: 1px solid #e5e7eb; border-radius: 8px;"
+        loading="lazy"
+      ></iframe>
+    {% else %}
+      <div class="text-center py-5 text-muted">
+        No graph data available to generate the PyVis visualization.
+      </div>
+    {% endif %}
+  </div>
 </div>
 
-<!-- Résultats des deux algorithmes de graphes -->
-<div class="row g-4">
-    <!-- PageRank -->
-    <div class="col-md-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-dark text-white fw-bold">
-                Algorithme 1 : PageRank (Produits les plus influents)
-            </div>
-            <div class="card-body p-0">
-                <table class="table table-hover mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Rang</th>
-                            <th>Produit</th>
-                            <th>Catégorie</th>
-                            <th class="text-end">Score PageRank</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for item in pagerank_results %}
-                        <tr>
-                            <td>#{{ forloop.counter }}</td>
-                            <td><code>{{ item.product_id }}</code></td>
-                            <td>{{ item.category }}</td>
-                            <td class="text-end fw-bold text-primary">{{ item.score }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <div class="card-footer bg-white small text-muted">
-                Identifie les produits centraux connectés à de nombreux clients et commandes.
-            </div>
+<!-- Results of the two graph algorithms -->
+<div class="row g-3">
+  <div class="col-lg-6" style="min-width: 0;">
+    <div class="card h-100">
+      <div class="card-header bg-dark text-white">
+        Algorithm 1 : PageRank (Most Influential Products)
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="text-nowrap">Rank</th>
+                <th class="text-nowrap">Product</th>
+                <th class="text-nowrap">Category</th>
+                <th class="text-end text-nowrap">PageRank Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in pagerank_results %}
+              <tr>
+                <td class="text-nowrap">#{{ forloop.counter }}</td>
+                <td class="text-nowrap">{{ item.product_id|truncatechars:16 }}</td>
+                <td class="text-nowrap">{{ item.category }}</td>
+                <td class="text-end fw-bold text-primary text-nowrap">{{ item.score|floatformat:6 }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
+      </div>
     </div>
+  </div>
 
     <!-- Louvain -->
-    <div class="col-md-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-dark text-white fw-bold">
-                Algorithme 2 : Louvain (Communautés détectées)
-            </div>
-            <div class="card-body p-0">
-                <table class="table table-hover mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Communauté ID</th>
-                            <th>Nombre de membres</th>
-                            <th>Catégorie dominante</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for comm in louvain_communities %}
-                        <tr>
-                            <td><span class="badge bg-info text-dark">Groupe {{ comm.community_id }}</span></td>
-                            <td>{{ comm.members_count }} clients</td>
-                            <td>{{ comm.dominant_category }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <div class="card-footer bg-white small text-muted">
-                Regroupe les clients ayant des comportements d'achat similaires sur le graphe projeté.
-            </div>
+    <div class="col-lg-6" style="min-width: 0;">
+    <div class="card h-100">
+      <div class="card-header bg-dark text-white">
+        Algorithm 2 : Louvain (Detected Communities)
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="text-nowrap">Community ID</th>
+                <th class="text-nowrap">Number of Members</th>
+                <th class="text-nowrap">Dominant Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for comm in louvain_communities %}
+              <tr>
+                <td class="text-nowrap">
+                  <span class="badge bg-info text-dark">Group {{ comm.community_id }}</span>
+                </td>
+                <td class="text-nowrap">{{ comm.members_count }} products</td>
+                <td class="text-nowrap">{{ comm.dominant_category }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
+      </div>
     </div>
+  </div>
 </div>
 {% endblock %}
