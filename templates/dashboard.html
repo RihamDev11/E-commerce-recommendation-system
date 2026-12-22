@@ -94,10 +94,10 @@
 </div>
 {% endblock %} {% block scripts %}
 <script>
-      {% comment %} const labels = JSON.parse('{{ chart_labels_json|escapejs }}');
-      const values = JSON.parse('{{ chart_values_json|escapejs }}'); {% endcomment %}
+      //const labels = JSON.parse('{{ chart_labels_json|escapejs }}');
+      //const values = JSON.parse('{{ chart_values_json|escapejs }}');
       const fullIds = {{ chart_labels_json|safe }};
-  const salesValues = {{ chart_values_json|safe }};
+      const salesValues = {{ chart_values_json|safe }};
 
       new Chart(document.getElementById('topProductsChart').getContext('2d'), {
           type: 'bar',

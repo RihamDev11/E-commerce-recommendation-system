@@ -1,9 +1,9 @@
 
-# GraphShop - Recommendation System
+# NetRec E-Commerce - Recommendation System
 
 ## 1. Introduction
 
-GraphShop implements two collaborative filtering strategies to recommend products to customers.
+NetRec E-Commerce implements two collaborative filtering strategies to recommend products to customers.
 
 The recommendations are based on customer purchasing history stored in Neo4j.
 

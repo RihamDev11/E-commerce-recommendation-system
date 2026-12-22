@@ -1,13 +1,13 @@
-# GraphShop —  Analytics Dashboard
+# NetRec E-Commerce —  Analytics Dashboard
 
-**GraphShop** - Django-based interactive interface -It visualizes an Olist-derived e-commerce dataset, compares collaborative filtering strategies, runs graph analytics (**PageRank** & **Louvain**), and renders an interactive **PyVis** product co-purchase network.
+**NetRec E-Commerce** - Django-based interactive interface -It visualizes an Olist-derived e-commerce dataset, compares collaborative filtering strategies, runs graph analytics (**PageRank** & **Louvain**), and renders an interactive **PyVis** product co-purchase network.
 
 ---
 
 ## Project Architecture
 
 ```text
-GraphShop/
+NetRec E-Commerce/
 ├── algorithms/
 │   ├── graph_algorithms.py     # NetworkX graph builder, PageRank & Louvain
 │   ├── item_based.py           # Item-Based collaborative filtering (Jaccard)

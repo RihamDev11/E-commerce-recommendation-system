@@ -1,9 +1,9 @@
 
-# GraphShop - Graph Algorithms
+# NetRec E-Commerce - Graph Algorithms
 
 ## 1. Introduction
 
-GraphShop uses NetworkX to analyze a product graph constructed from customer purchase histories.
+NetRec E-Commerce uses NetworkX to analyze a product graph constructed from customer purchase histories.
 
 Products are represented as nodes.
 

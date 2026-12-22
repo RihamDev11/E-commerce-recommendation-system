@@ -200,8 +200,8 @@ def graph_analytics_view(request):
 
     raw_communities = detect_communities(graph)
     
-    # 🤦‍♂️🤦‍♂️🤦‍♂️ Trier éventuellement par taille décroissante ou garder l'ordre tel quel, puis limiter à 100 groupes temporairement---
-    #limited_communities = raw_communities[:100]
+    # Trier éventuellement par taille décroissante ou garder l'ordre tel quel, puis limiter à 100 groupes temporairement---
+    # limited_communities = raw_communities[:100]
     # list just the communities with more than 1 product, sorted from largest to smallest
     multi_product_communities = sorted(
         (comm for comm in raw_communities if len(comm) > 1),

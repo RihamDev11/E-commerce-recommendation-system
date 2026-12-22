@@ -1,8 +1,8 @@
-# GraphShop - Neo4j Graph Model
+# NetRec E-Commerce - Neo4j Graph Model
 
 ## 1. Introduction
 
-GraphShop uses Neo4j as a graph database to represent relationships between customers, products, orders, sellers, and categories.
+NetRec E-Commerce uses Neo4j as a graph database to represent relationships between customers, products, orders, sellers, and categories.
 
 The objective is to analyze customer purchasing behavior and support product recommendations.
 
